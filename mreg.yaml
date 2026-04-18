@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mreg
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mreg
+  template:
+    metadata:
+      labels:
+        app: mreg
+    spec:
+      containers:
+      - name: mreg
+        image: mreg:latest
+        imagePullPolicy: IfNotPresent   # 👈 prevents pull from Docker Hub
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mreg-service
+spec:
+  selector:
+    app: mreg
+  type: NodePort
+  ports:
+  - port: 8080
+    targetPort: 8080
+    nodePort: 30080   # 👈 fixed port
